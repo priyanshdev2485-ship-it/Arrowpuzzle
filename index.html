@@ -30,10 +30,12 @@ h1{margin:14px 0 0;font-size:36px;text-align:center;line-height:1}h1 span{color:
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}.modal.on{display:flex}
 .card{background:var(--pn);border-radius:22px;padding:20px;width:min(88vw,360px);text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .card h2{margin:0}.big{font-size:34px}
-.adbox{width:100%;height:140px;border-radius:14px;background:linear-gradient(135deg,#6a5cff,#ff7a59);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;padding:10px}
+.adbox{width:100%;min-height:150px;max-height:260px;overflow:hidden;border-radius:14px;background:var(--tile);color:var(--tx);display:flex;align-items:center;justify-content:center;font-weight:700;padding:8px}
 .bar{width:100%;height:8px;background:var(--tile);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac)}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000c;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:30;display:none}
-</style></head><body>
+</style>
+<script data-cfasync="false" src="https://afders.org/1/5fe8183139fee06561ff69d7dc733e60"></script>
+</head><body>
 <div id="app">
 <section id="home" class="scr on"><h1>ARROW PUZZLE<br><span>ESCAPE</span></h1><p class="sub">Free the snakes. Think before you tap.</p>
 <button class="btn" data-a="cont" id="bc"></button><div class="top" id="dfr" style="max-width:360px;gap:6px"></div>
@@ -44,7 +46,9 @@ h1{margin:14px 0 0;font-size:36px;text-align:center;line-height:1}h1 span{color:
 <button class="btn alt" data-a="play" data-m="zen">🧘 Zen Mode</button>
 <button class="btn alt" data-a="shop">🛒 Shop and free coins</button>
 <div class="top" style="max-width:360px"><span class="chip" id="hc"></span><button class="chip" data-a="snd" id="bs"></button></div>
-<p class="sub" style="font-size:12px">Created by Priyansh Yadav Barah &middot; <a href="privacy.html" style="color:inherit">Privacy Policy</a></p></section>
+<p class="sub" style="font-size:12px">Created by Priyansh Yadav Barah &middot; <a href="privacy.html" style="color:inherit">Privacy Policy</a></p>
+<div style="width:100%;max-width:360px"><script async data-cfasync="false" src="https://bicea.org/21/5cabebe9e228cf7aaf19ed6435726813"></script><div id="container-5cabebe9e228cf7aaf19ed6435726813"></div></div>
+<a class="btn alt" href="https://arwf.org/4/06d98d00b8f276385c82d09cb55a1e73" target="_blank" rel="noopener sponsored" style="display:block;text-align:center;text-decoration:none">🎁 Sponsored offer (ad)</a></section>
 <section id="levels" class="scr"><div class="top"><button class="chip" data-a="home">Back</button><b>Select level</b><span></span></div><div class="lvs" id="lv"></div></section>
 <section id="shop" class="scr"><div class="top"><button class="chip" data-a="home">Back</button><b>Shop</b><span class="chip" id="sc"></span></div><div id="sl" style="display:contents"></div></section>
 <section id="game" class="scr">
@@ -52,9 +56,9 @@ h1{margin:14px 0 0;font-size:36px;text-align:center;line-height:1}h1 span{color:
 <div class="top"><span class="chip" id="lf"></span><div id="hr"></div><span class="chip" id="dfc"></span></div><div id="tip"></div><canvas id="cv"></canvas>
 <div class="tools"><button class="btn alt" data-a="hint" id="bh"></button><button class="btn alt" data-a="brk" id="bb"></button><button class="btn alt" data-a="solve">🎬 Solution<br><small>video</small></button><button class="btn alt" data-a="grid">#<br><small>Grid</small></button><button class="btn alt" data-a="again">↻<br><small>Restart</small></button></div>
 </section></div>
-<div class="banner">Banner ad space (test)</div><div id="toast"></div>
+<div class="banner"><script>atOptions={'key':'a98dba4dec080c25305a95d5208ead83','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync="false" src="https://bicea.org/22/a98dba4dec080c25305a95d5208ead83"></script></div><div id="toast"></div>
 <div class="modal" id="modal"><div class="card" id="mc"></div></div>
-<div class="modal" id="adov" style="z-index:20"><div class="card"><small id="adt"></small><div class="adbox">Your ad plays here</div><div class="bar"><i id="adp"></i></div><button class="btn" id="adc" disabled></button><button class="btn alt" id="ads">Skip (no reward)</button></div></div>
+<div class="modal" id="adov" style="z-index:20"><div class="card"><small id="adt"></small><div class="adbox" id="adbox">Sponsored</div><div class="bar"><i id="adp"></i></div><button class="btn" id="adc" disabled></button><button class="btn alt" id="ads">Skip (no reward)</button></div></div>
 <script>
 const $=s=>document.querySelector(s),MAXL=1000,SAVE='arrowPuzzleV2',DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 let D={coins:30,unlocked:1,stars:{},snd:1,best:0,hints:1,brk:1,ownS:['line'],ownP:['paper'],ownB:['paper'],sk:'line',pal:'paper',bg:'paper',gift:'',streak:0,dly:'',diff:1};
@@ -67,7 +71,7 @@ const PACKS=[{id:'p1',rs:100,c:1500},{id:'p2',rs:200,c:3500},{id:'p3',rs:500,c:1
 const LISTS={sk:SK,pal:PAL,bg:BG},OWN={sk:'ownS',pal:'ownP',bg:'ownB'};
 const sk=()=>SK.find(o=>o.id===D.sk)||SK[0],pal=()=>PAL.find(o=>o.id===D.pal)||PAL[0],bg=()=>BG.find(o=>o.id===D.bg)||BG[0],applyBg=()=>{cv.style.background=bg().css};
 // payments: test mode simulates. In the Android app set Pay.mode='app' and wire Google Play Billing (window.AppPay + window.onPurchase)
-const Pay={mode:'test',cb:null,buy(sku,price,done){if(this.mode==='app'&&window.AppPay){this.cb=done;window.AppPay.postMessage(JSON.stringify({sku}));return}this.cb=done;modal('<div class="big">🧾</div><h2>Test purchase</h2><div>'+price+'</div><small>TEST MODE: no real money is charged. Real payments are added in the Android app with Google Play Billing.</small><button class="btn" data-a="payok">Confirm test purchase</button><button class="btn alt" data-a="shopback">Cancel</button>')}};
+const Pay={mode:'off',cb:null,buy(sku,price,done){if(this.mode==='off'){toast('Available in the Android app soon');return}if(this.mode==='app'&&window.AppPay){this.cb=done;window.AppPay.postMessage(JSON.stringify({sku}));return}this.cb=done;modal('<div class="big">🧾</div><h2>Test purchase</h2><div>'+price+'</div><small>TEST MODE: no real money is charged. Real payments are added in the Android app with Google Play Billing.</small><button class="btn" data-a="payok">Confirm test purchase</button><button class="btn alt" data-a="shopback">Cancel</button>')}};
 window.onPurchase=(sku,ok)=>{const f=Pay.cb;Pay.cb=null;if(f)f(!!ok)};
 const SHAPES=['rect','heart','circle','diamond','cross'],DIFF=[{n:'Easy',o:-6,m:1},{n:'Normal',o:0,m:1.5},{n:'Hard',o:22,m:2},{n:'Expert',o:45,m:3}];
 function inShape(sh,c,r,C,R){const x=(c+.5)/C*2-1,y=1-(r+.5)/R*2;if(sh==='heart'){const X=x*1.25,Y=y*1.25+.15;return Math.pow(X*X+Y*Y-1,3)-X*X*Y*Y*Y<=0}if(sh==='circle')return x*x+y*y<=1.05;if(sh==='diamond')return Math.abs(x)+Math.abs(y)<=1.1;if(sh==='cross')return Math.abs(x)<=.4||Math.abs(y)<=.4;return true}
@@ -79,9 +83,9 @@ const Ads={cfg:{provider:'test',every:1},n:0,
 show(type,done){
  if(this.cfg.provider==='h5'&&window.adBreak){if(type==='rewarded')window.adBreak({type:'reward',name:'reward',beforeReward:s=>s(),adViewed:()=>done(true),adDismissed:()=>done(false),adBreakDone:()=>{}});else window.adBreak({type:'next',name:'level-end',adBreakDone:()=>done(true)});return}
  const ov=$('#adov'),secs=type==='rewarded'?5:3,cb=$('#adc'),sk=$('#ads'),bar=$('#adp');let t=secs,tm;
- $('#adt').textContent=type==='rewarded'?'REWARDED VIDEO (TEST)':'ADVERTISEMENT (TEST)';
+ $('#adt').textContent=type==='rewarded'?'WATCH TO EARN YOUR REWARD':'SPONSORED';const nb=document.getElementById('container-5cabebe9e228cf7aaf19ed6435726813'),box=$('#adbox'),nbHome=nb&&nb.parentNode;if(nb){box.textContent='';box.appendChild(nb)}
  ov.classList.add('on');cb.disabled=true;sk.style.display=type==='rewarded'?'':'none';bar.style.transition='none';bar.style.width='0';
- const end=ok=>{clearTimeout(tm);ov.classList.remove('on');cb.onclick=sk.onclick=null;done(ok)};
+ const end=ok=>{clearTimeout(tm);ov.classList.remove('on');if(nb&&nbHome)nbHome.appendChild(nb);box.textContent='Sponsored';cb.onclick=sk.onclick=null;done(ok)};
  const tick=()=>{bar.style.transition='width 1s linear';bar.style.width=(100*(secs-t)/secs)+'%';cb.textContent=t>0?'Please wait '+t+'s':(type==='rewarded'?'Claim reward':'Close ad');if(t<=0){cb.disabled=false;return}t--;tm=setTimeout(tick,1000)};
  cb.onclick=()=>end(true);sk.onclick=()=>end(false);tick()},
 interstitial(next){this.n++;if(this.n%this.cfg.every){next();return}this.show('interstitial',()=>next())},
@@ -193,4 +197,5 @@ const ACT={home,cont(){startMode('classic')},play(d){startMode(d.m)},daily(){if(
  solve(){if(S.over||S.auto)return;Ads.rewarded(ok=>{if(ok)autoSolve()})},snd(){D.snd=D.snd?0:1;save();home()},diff(d){D.diff=+d.k;save();home();toast(DIFF[D.diff].n+': coin reward x'+DIFF[D.diff].m)},grid(){S.noGrid=!S.noGrid}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset)});
 home();
-</script></body></html>
+</script><script data-cfasync="false" src="https://bicea.org/14/1c4b744aa3f428b6c6a3f03b660f230b"></script>
+</body></html>
